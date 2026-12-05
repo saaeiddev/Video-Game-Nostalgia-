@@ -291,7 +291,7 @@ function showEnd(win){
  player.won=win;started=false;
  const panel=overlay.querySelector(".panel");
  panel.innerHTML=win?
- '<div class="eyebrow">✦ &nbsp; THE HEART TREE IS AWAKE</div><h1 style="font-size:60px">WELL<br><span style="font-size:.7em">GLOWN!</span></h1><p class="lede">You carried the light home. The gardens are singing again, and every little star knows your name.</p><div class="eyebrow" style="margin:0 0 22px;color:#ffdb91">STARSEEDS GATHERED &nbsp; '+player.score+' / 24</div><button class="primary" id="again">PLAY AGAIN &nbsp; ↻</button>':
+ '<div class="eyebrow">✦ &nbsp; THE HEART TREE IS AWAKE</div><h1 style="font-size:60px">WELL<br><span style="font-size:.7em">DONE!</span></h1><p class="lede">You carried the light home. The gardens are singing again, and every little star knows your name.</p><div class="eyebrow" style="margin:0 0 22px;color:#ffdb91">STARSEEDS GATHERED &nbsp; '+player.score+' / 24</div><button class="primary" id="again">PLAY AGAIN &nbsp; ↻</button>':
  '<div class="eyebrow">✦ &nbsp; THE FOREST IS STILL WAITING</div><h1 style="font-size:58px">DARKNESS<br><span style="font-size:.7em">WON THIS ROUND</span></h1><p class="lede">Even the bravest little sprites need another try. The Starseeds are still out there.</p><button class="primary" id="again">TRY AGAIN &nbsp; ↻</button>';
  overlay.classList.remove("hidden");document.getElementById("again").addEventListener("click",restart);
 }
@@ -307,7 +307,7 @@ function updatePlayer(dt,t){
  else player.vx*=Math.pow(.001,dt);
  if(Math.abs(player.vx)<.05)player.vx=0;
  const jumpPressed=keys.jump&&!previousJump;
- if(jumpPressed&&player.grounded){player.vy=11.2;player.grounded=false;addAudio("jump")}
+ if(jumpPressed&&player.grounded){player.vy=12.5;player.grounded=false;addAudio("jump")}
  previousJump=keys.jump;
  player.vy-=27*dt;
  const oldY=player.y;player.x+=player.vx*dt;player.y+=player.vy*dt;
@@ -353,7 +353,7 @@ function animate(t){
  for(const c of clouds){c.g.position.x=c.x+Math.sin(t*c.s)*.75;c.g.position.y=c.y+Math.sin(t*.45+c.x)*.18}
  sparkles.forEach((s,i)=>{s.m.material.opacity=.35+Math.sin(t*2+s.p)*.35;s.m.scale.setScalar(.035+Math.max(0,Math.sin(t*2+s.p))*.035)});
  enemies.forEach(e=>{if(e.alive){e.g.position.y=Math.sin(t*5+e.phase)*.055;e.g.rotation.z=Math.sin(t*3+e.phase)*.06}});
- for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=clock.getDelta?0:0;p.m.position.x+=p.vx*.016;p.m.position.y+=p.vy*.016;p.vy-=.16;p.m.rotation.x+=.12;p.m.rotation.y+=.16;p.t-=.016;if(p.t<=0){scene.remove(p.m);p.m.geometry.dispose();particles.splice(i,1)}}
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.m.position.x+=p.vx*.016;p.m.position.y+=p.vy*.016;p.vy-=.16;p.m.rotation.x+=.12;p.m.rotation.y+=.16;p.t-=.016;if(p.t<=0){scene.remove(p.m);p.m.geometry.dispose();particles.splice(i,1)}}
 }
 function frame(){
  requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.035);const time=clock.elapsedTime;
